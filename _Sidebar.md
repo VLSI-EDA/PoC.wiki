@@ -1,8 +1,7 @@
 #### Navigation
 
  - [The PoC-Library](Home)
- - [Dependencies](Requirements#dependencies)
- - [Requirements](Requirements#common-requirements)
+ - [Requirements](Requirements)
  - [Download](Download)
  - [Integration](Integration)
  - [Change Log](Changes)
