@@ -57,7 +57,6 @@ as git [submodules][git_submod] into subfolders.
 
     cd <ProjectRoot>
     mkdir lib
-    
     git submodule add git@github.com:VLSI-EDA/PoC.git lib/PoC
     cd lib/PoC
     git remote rename origin github

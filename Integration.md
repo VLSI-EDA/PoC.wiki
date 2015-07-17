@@ -14,7 +14,6 @@ The following command line instructions will create a library folder `/lib` and 
 as git [submodules][git_submod] into subfolders.
 
     cd <ProjectRoot>
-    gitsubmodule "PoC" "" "PoC-Library"
     mkdir lib -ErrorAction SilentlyContinue; cd lib
     git submodule add git@github.com:VLSI-EDA/PoC.git PoC
     cd PoC
@@ -36,7 +35,7 @@ To run PoC's automated testbenches or use the netlist compilaltion scripts of Po
 
 ### 3. Compiling shipped Xilinx IPCores (*.xco files) to netlists
 
-The PicoBlaze Library and the PoC Library are shipped with some pre-configured IPCores from Xilinx. These IPCores are shipped as \*.xco files and need to be compiled to netlists (\*.ngc files) and there auxillary
+The PoC-Library are shipped with some pre-configured IPCores from Xilinx. These IPCores are shipped as \*.xco files and need to be compiled to netlists (\*.ngc files) and there auxillary
 files (\*.ncf files; \*.vhdl files; ...). This can be done by invoking PoC's `Netlist.py` through one of the
 provided wrapper scripts: netlist.[sh|ps1].
 
