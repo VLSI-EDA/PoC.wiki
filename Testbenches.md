@@ -1,10 +1,10 @@
 ## Table of Content:
  - [Quick Example](quick-example)
- - [Running a testbench](running-a-testbench)
-	- [Xilinx ISE Simulator](xilinx-ise-simulator)
-	- [Xilinx Vivado Simulator](xilinx-vivado-simulator)
-	- [Mentor Graphics QuestaSim](mentor-graphics-questasim)
-	- [GHDL + GTKwave](ghdl-gtkwave)
+ - [Running a Testbench](running-a-testbench)
+ - [Xilinx ISE Simulator](xilinx-ise-simulator)
+ - [Xilinx Vivado Simulator](xilinx-vivado-simulator)
+ - [Mentor Graphics QuestaSim](mentor-graphics-questasim)
+ - [GHDL + GTKwave](ghdl-gtkwave)
  - [Debugging](debugging)
 
 ------
@@ -39,22 +39,40 @@ The following quick example uses the Xilinx ISE Simulator to compile a testbench
 `<PoCRoot>/src/arith/` and virtually a member in the `PoC.arith` namespace. So the module can be
 identified by an unique name: `PoC.arith.prng`, which is passed to the testbench script.
 
-The first option chooses iSim (`--isim`) as the simulator and passes the module name as parameter.
-The option `-l` enables extended logging and option `-g` opens in GUI-mode. If a waveform file is
-present (for ex. *.wcfg for iSim), then it is preloaded into the simulator GUI.
+##### Example 1:
 
     cd <PoCRoot>\tb
-    .\testbench.ps1 --isim PoC.arith.prng -lg
+    .\testbench.ps1 --isim PoC.arith.prng
 
-[![][arith_prng_tb]][arith_prng_tb]
+The CLI option switch `--isim` chooses iSim as the simulator and passes the module name as parameter
+to the testbench tool. All required source file are gathered and fused to an executable. Afterwards this
+executable is launched in CLI mode and it's outputs are displayed in console:
+
+[![PowerShell console output for PoC.arith.prng][arith_prng_tb]][arith_prng_tb]  
+(click to enlarge)
 
  [arith_prng_tb]: images/arith_prng_tb.png
 
-## Running a testbench
+##### Example 2:
 
-A testbench is supervised by PoC's `<PoCRoot>\py\Testbench.py`, which offers a common interface to all
+Passing a second option `-g` to the testbench tool, opens the testbench in GUI-mode. If a waveform configuration file is present (e.g. *.wcfg files for iSim), then it is preloaded into the simulator's GUI.
+
+    cd <PoCRoot>\tb
+    .\testbench.ps1 --isim PoC.arith.prng -g
+
+See the red frame in the lower left corner: If everything was ok: `SIMULATION RESULT = PASSED` is
+printed onto the simulator console.
+
+[![iSim GUI for PoC.arith.prng][arith_prng_tb_isim]][arith_prng_tb_isim]  
+(click to enlarge)
+
+ [arith_prng_tb_isim]: images/arith_prng_tb_isim.png
+
+## Running a Testbench
+
+A testbench is supervised by PoC's `<PoCRoot>\py\Testbench.py`, which offers a consistent interface to all
 simulators. Unfortunately, every system has it's specialties, so a wrapper script is needed as abstraction
-from the host's system. On Windows it's `testbench.ps1`, on Linux `testbench.sh`, located in `<PoCRoot>\tb`.
+from the host's system. On Windows it's `<PoCRoot>\tb\testbench.ps1`, on Linux `<PoCRoot>/tb/testbench.sh`.
 
 ##### Linux:
 
@@ -68,78 +86,81 @@ from the host's system. On Windows it's `testbench.ps1`, on Linux `testbench.sh`
 
 The testbench supervisor offers several common options, which are listed below:
 
-##### Common options
+    Option(s)                 Description
+    ----------------------------------------------------------------------
+    -h   --help               Print a help page
+    -l                        Show log messages
+    -v                        Print more messages
+    -d                        Debug mode (print everything)
+    -D                        Debug wrapper script
+    -q                        Quiet-mode (print nothing)
+    -r                        Show report
 
-| **Short**  | **Long**  | **Description**                |
-|------------|-----------|--------------------------------|
-| -h         | --help    | Print a help page              |
-| -l         |           | Show log messages              |
-| -v         |           | Print more messages            |
-| -d         |           | Debug mode (print everything)  |
-| -D         |           | Debug wrapper script           |
-| -q         |           | Quiet-mode (print nothing)     |
-| -r         |           | Show report                    |
+One of the following supported simulators can be choosen, if installed and configured in PoC:
 
-One of the supported simulators can be choosen, if installed and configured in PoC:
-
-| **Option**        | **Simulator**              |
-|-------------------|----------------------------|
-| --isim <module>   | Xilinx ISE Simulator       |
-| --xsim <module>   | Xilinx Vivado Simulator    |
-| --vsim <module>   | QuestaSim Simulator        |
-| --ghdl <module>   | GHDL Simulator             |
+    Switch                    Simulator
+    ----------------------------------------------------------------------
+         --isim <module>      Xilinx ISE Simulator
+         --xsim <module>      Xilinx Vivado Simulator
+         --vsim <module>      QuestaSim Simulator
+         --ghdl <module>      GHDL Simulator
 
 
-### Xilinx ISE Simulator
+## Xilinx ISE Simulator
 
-| **Short**  | **Long**          | **Description**                |
-|------------|-------------------|--------------------------------|
-|            | --isim <module>   | Use Xilinx ISE Simulator       |
-| -g         | --gui             | Start in GUI-mode, open *.wcfg if available  |
-
+    Option(s)                 Description
+    ----------------------------------------------------------------------
+         --isim <module>      Use Xilinx ISE Simulator
+    -g   --gui                Start in GUI-mode.
+                              Open *.wcfg, if available.
 
 ##### Example:
 
     cd <PoCRoot>\tb
-    .\testbench.ps1 --isim PoC.arith.prng -g
+    .\testbench.ps1 -g --isim PoC.arith.prng
 
 ## Xilinx Vivado Simulator
 
-| **Short**  | **Long**          | **Description**                |
-|------------|-------------------|--------------------------------|
-|            | --xsim <module>   | Use Xilinx Vivado Simulator    |
-| -g         | --gui             | Start in GUI-mode, open *.wcfg if available  |
+    Option(s)                 Description
+    ----------------------------------------------------------------------
+         --xsim <module>      Use Xilinx Vivado Simulator
+    -g   --gui                Start in GUI-mode.
+                              Open *.wcfg, if available.
+
 
 ##### Example:
 
     cd <PoCRoot>\tb
-    .\testbench.ps1 --xsim PoC.arith.prng -g
+    .\testbench.ps1 -g --xsim PoC.arith.prng
 
-### Mentor Graphics QuestaSim
+## Mentor Graphics QuestaSim
 
-| **Short**  | **Long**          | **Description**                |
-|------------|-------------------|--------------------------------|
-|            | --vsim <module>   | Use QuestaSim Simulator        |
-| -g         | --gui             | Start in GUI-mode, open *.wdo if available |
-|            | --std [87|93|02|08]  | Select a VHDL standard      |
+    Option(s)                 Description
+    ----------------------------------------------------------------------
+         --vsim <module>      Use QuestaSim Simulator
+    -g   --gui                Start in GUI-mode.
+                              Open *.wdo, if available.
+         --std [87|93|02|08]  Select a VHDL standard
 
-##### Example:
-
-    cd <PoCRoot>\tb
-    .\testbench.ps1 --vsim PoC.arith.prng -g
-
-### GHDL + GTKwave
-
-| **Short**  | **Long**          | **Description**                |
-|------------|-------------------|--------------------------------|
-|            | --ghdl <module>   | Use GHDL Simulator             |
-| -g         | --gui             | Start GTKwave if installed; Open *.gtkw if available  |
-|            | --std [87|93|02|08]  | Select a VHDL standard      |
 
 ##### Example:
 
     cd <PoCRoot>\tb
-    .\testbench.ps1 --ghdl PoC.arith.prng -g
+    .\testbench.ps1 -g --vsim PoC.arith.prng
+
+## GHDL + GTKwave
+
+    Option(s)                 Description
+    ----------------------------------------------------------------------
+         --ghdl <module>      Use GHDL Simulator
+    -g   --gui                Start GTKwave, if installed.
+                              Open *.gtkw, if available.
+         --std [87|93|02|08]  Select a VHDL standard
+
+##### Example:
+
+    cd <PoCRoot>\tb
+    .\testbench.ps1 -g --ghdl PoC.arith.prng
 
 ## Debugging
 
