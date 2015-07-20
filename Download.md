@@ -17,13 +17,12 @@
 
 > All Windows command line instructions are intended for **Windows PowerShell**, if not marked otherwise. So executing the following instructions in Windows Command Prompt (`cmd.exe`) won't function or result in errors! PowerShell is shipped with Windows since Vista. See the [requirements](Requirements) wiki page on where to download or update PowerShell.
 
- [download]: https://github.com/VLSI-EDA/PoC/archive/master.zip
-
 ## Download the library as an archive from GitHub
 
 The latest `master` branch can be downloaded as a [zip-file][download] on the repository's [main page][pb_lib].
 
- [pb_lib]: https://github.com/VLSI-EDA/PoC
+ [download]: https://github.com/VLSI-EDA/PoC/archive/master.zip
+ [pb_lib]:   https://github.com/VLSI-EDA/PoC
 
 
 ## Downloading the library with `git clone`
