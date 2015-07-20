@@ -1,7 +1,7 @@
 ## Table of Content:
  1. [Adding the library and it's dependencies as git submodules](#)
  2. [Configuring PoC on a Local System](#2-configuring-poc-on-a-local-system)
- 3. [Creating PoC's my_config and my_project Files](3-creating-pocs-my-config-and-my-project-files)
+ 3. [Creating PoC's my_config and my_project Files](#3-creating-pocs-my-config-and-my-project-files)
  4. [Compiling shipped Xilinx IPCores (*.xco files) to netlists](#)
 
 ------
@@ -68,7 +68,7 @@ appropiate work arounds.
     `<PoCRoot>/src/common/my_project.vhdl.template`.
     
     The file should to be copyed into a projects source directory and rename into `my_project.vhdl`. This
-    file **must not** included into version control systems - it's private to a host computer.
+    file **must not** be included into version control systems - it's private to a host computer.
     my_project.vhdl defines two global constants, which need to be adjusted:
 
         constant MY_PROJECT_DIR       : string  := "CHANGE THIS";   -- e.g. "d:/vhdl/myproject/", "/home/me/projects/myproject/"

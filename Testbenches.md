@@ -1,11 +1,11 @@
 ## Table of Content:
- - [Quick Example](quick-example)
- - [Running a Testbench](running-a-testbench)
- - [Xilinx ISE Simulator](xilinx-ise-simulator)
- - [Xilinx Vivado Simulator](xilinx-vivado-simulator)
- - [Mentor Graphics QuestaSim](mentor-graphics-questasim)
- - [GHDL + GTKwave](ghdl-gtkwave)
- - [Debugging](debugging)
+ - [Quick Example](#quick-example)
+ - [Running a Testbench](#running-a-testbench)
+ - [Xilinx ISE Simulator](#xilinx-ise-simulator)
+ - [Xilinx Vivado Simulator](#xilinx-vivado-simulator)
+ - [Mentor Graphics QuestaSim](#mentor-graphics-questasim)
+ - [GHDL + GTKwave](#ghdl-gtkwave)
+ - [Debugging](#debugging)
 
 ------
 **The PoC-Library** offers testbenches for mostly every provided module and
