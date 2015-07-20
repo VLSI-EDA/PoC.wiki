@@ -7,6 +7,11 @@
  - [Change Log](Changes)
  - [License (Apache 2.0)](License)
 
+#### Tasks:
+
+ - [Running testbenches](Testbenches)
+ - Compiling netlists
+
 #### Common Packages:
 
  - Board
