@@ -1,84 +1,150 @@
 ## Table of Content:
- - [Download the library as an archive from GitHub](#download-the-library-as-an-archive-from-github)
- - [Downloading the library with `git clone`](#downloading-the-library-with-git-clone)
-	1. [Linux](#linux)
-	2. [Windows (PowerShell)](#windows-powershell)
- - [Adding the library as a git submodule into another git repo](#adding-the-library-as-a-git-submodule-into-another-git-repo)
-	1. [Linux](#linux)
-	2. [Windows (PowerShell)](#windows-powershell)
+ - [Quick Example](quick-example)
+ - [Running a testbench](running-a-testbench)
+	- [Xilinx ISE Simulator](xilinx-ise-simulator)
+	- [Xilinx Vivado Simulator](xilinx-vivado-simulator)
+	- [Mentor Graphics QuestaSim](mentor-graphics-questasim)
+	- [GHDL + GTKwave](ghdl-gtkwave)
+ - [Debugging](debugging)
 
 ------
-**The PoC-Library** can be downloaded as a [zip-file][download] or cloned with `git clone`.
+**The PoC-Library** offers testbenches for mostly every provided module and
+package. These testbenches can be launched from console window by invoking the
+testbench programm through one of the plattform specific wrapper scripts.
 
-| **Protocol**  | **URL**                                               |
-|---------------|-------------------------------------------------------|
-| SSH           | ssh://git@github.com:VLSI-EDA/PoC.git   |
-| HTTPS         | https://github.com/VLSI-EDA/PoC.git     |
+The PoC-Library supports the following simulator tool chains:
 
-> All Windows command line instructions are intended for **Windows PowerShell**, if not marked otherwise. So executing the following instructions in Windows Command Prompt (`cmd.exe`) won't function or result in errors! PowerShell is shipped with Windows since Vista. See the [requirements](Requirements) wiki page on where to download or update PowerShell.
+ - Xilinx ISE Simulator (iSim)
+ - Xilinx Vivado Simulator (xSim)
+ - Mentor Graphics QuestaSim (vSim)
+ - GHDL + GTKwave
 
-## Download the library as an archive from GitHub
+> All Windows command line instructions are intended for **Windows PowerShell**, if not marked otherwise.
+> So executing the following instructions in Windows Command Prompt (`cmd.exe`) won't function or result
+> in errors! PowerShell is shipped with Windows since Vista. See the [requirements](Requirements) wiki
+> page on where to download or update PowerShell.
+> 
+> **Is PoC already configured on the system?** If not, run the following configuration step, to tell
+> PoC which tool chains are installed and where. Follow the instructions on the screen. See the
+> [Configuration](Configuration) wiki page for more details.
+>
+>     cd <PoCRoot>
+>     .\poc.ps1 --configure
+>      
 
-The latest `master` branch can be downloaded as a [zip-file][download] on the repository's [main page][pb_lib].
+## Quick Example
 
- [download]: https://github.com/VLSI-EDA/PoC/archive/master.zip
- [pb_lib]:   https://github.com/VLSI-EDA/PoC
+The following quick example uses the Xilinx ISE Simulator to compile a testbench for the module
+`arith_prng.vhdl` (Pseudo Random Number Generator - prng). The VHDL file is located at
+`<PoCRoot>/src/arith/` and virtually a member in the `PoC.arith` namespace. So the module can be
+identified by an unique name: `PoC.arith.prng`, which is passed to the testbench script.
 
+The first option chooses iSim (`--isim`) as the simulator and passes the module name as parameter.
+The option `-l` enables extended logging and option `-g` opens in GUI-mode. If a waveform file is
+present (for ex. *.wcfg for iSim), then it is preloaded into the simulator GUI.
 
-## Downloading the library with `git clone`
+    cd <PoCRoot>\tb
+    .\testbench.ps1 --isim PoC.arith.prng -lg
 
-The following commands create a `PoC/` folder and clone the repository onto a local computer's drive. See the [Cloning a Repository](https://help.github.com/articles/cloning-a-repository/) article on GitHub for more details. The GitHub documentation will use the remote name `github` instead of git's default name `origin` in all references. See section [Renaming remotes](#renaming-remotes) for details.
+[![][arith_prng_tb]][arith_prng_tb]
+
+ [arith_prng_tb]: images/arith_prng_tb.png
+
+## Running a testbench
+
+A testbench is supervised by PoC's `<PoCRoot>\py\Testbench.py`, which offers a common interface to all
+simulators. Unfortunately, every system has it's specialties, so a wrapper script is needed as abstraction
+from the host's system. On Windows it's `testbench.ps1`, on Linux `testbench.sh`, located in `<PoCRoot>\tb`.
 
 ##### Linux:
 
-    cd <GitRoot>
-    git clone --recursive git@github.com:VLSI-EDA/PoC.git PoC
-    cd PoC
-    git remote rename origin github
+    cd <PoCRoot>/tb
+    ./testbench.sh <options> <simulator> <module>
 
 ##### Windows (PowerShell):
 
-    cd <GitRoot>
-    git clone --recursive git@github.com:VLSI-EDA/PoC.git PoC
-    cd PoC
-    git remote rename origin github
+    cd <PoCRoot>\tb
+    .\testbench.ps1 <options> <simulator> <module>
 
-**Note:** The option `--recursive` performs a recursive clone operation for all integrated [git submodules][git_submod]. An additional `git submodule init` and `git submodule update` is not needed anymore. 
+The testbench supervisor offers several common options, which are listed below:
 
-## Adding the library as a git submodule into another git repo
+##### Common options
 
-The PoC-Library is meant to be included in other project or repos as a submodule. Therefore it's recommended to create a library folder and add The PoC-Library and it's dependencies as git submodules.
+| **Short**  | **Long**  | **Description**                |
+|------------|-----------|--------------------------------|
+| -h         | --help    | Print a help page              |
+| -l         |           | Show log messages              |
+| -v         |           | Print more messages            |
+| -d         |           | Debug mode (print everything)  |
+| -D         |           | Debug wrapper script           |
+| -q         |           | Quiet-mode (print nothing)     |
+| -r         |           | Show report                    |
 
-The following command line instructions will create a library folder `lib/` and clone all depenencies
-as git [submodules][git_submod] into subfolders.
+One of the supported simulators can be choosen, if installed and configured in PoC:
 
-##### Linux:
+| **Option**        | **Simulator**              |
+|-------------------|----------------------------|
+| --isim <module>   | Xilinx ISE Simulator       |
+| --xsim <module>   | Xilinx Vivado Simulator    |
+| --vsim <module>   | QuestaSim Simulator        |
+| --ghdl <module>   | GHDL Simulator             |
 
-    cd <ProjectRoot>
-    mkdir lib
-    git submodule add git@github.com:VLSI-EDA/PoC.git lib/PoC
-    cd lib/PoC
-    git remote rename origin github
-    cd ../..
-    git add .gitmodules lib/PoC
-    git commit -m "Added new git submodule PoC in 'lib/PoC' (PoC-Library)."
-    
-##### Windows (PowerShell):
 
-    cd <ProjectRoot>
-    mkdir lib -ErrorAction SilentlyContinue; cd lib
-    git submodule add git@github.com:VLSI-EDA/PoC.git PoC
-    cd PoC
-    git remote rename origin github
-    cd ..\..
-    git add .gitmodules lib\PoC
-    git commit -m "Added new git submodule PoC in 'lib\PoC' (PoC-Library)."
+### Xilinx ISE Simulator
 
-[git_submod]: http://git-scm.com/book/en/v2/Git-Tools-Submodules
+| **Short**  | **Long**          | **Description**                |
+|------------|-------------------|--------------------------------|
+|            | --isim <module>   | Use Xilinx ISE Simulator       |
+| -g         | --gui             | Start in GUI-mode, open *.wcfg if available  |
+
+
+##### Example:
+
+    cd <PoCRoot>\tb
+    .\testbench.ps1 --isim PoC.arith.prng -g
+
+## Xilinx Vivado Simulator
+
+| **Short**  | **Long**          | **Description**                |
+|------------|-------------------|--------------------------------|
+|            | --xsim <module>   | Use Xilinx Vivado Simulator    |
+| -g         | --gui             | Start in GUI-mode, open *.wcfg if available  |
+
+##### Example:
+
+    cd <PoCRoot>\tb
+    .\testbench.ps1 --xsim PoC.arith.prng -g
+
+### Mentor Graphics QuestaSim
+
+| **Short**  | **Long**          | **Description**                |
+|------------|-------------------|--------------------------------|
+|            | --vsim <module>   | Use QuestaSim Simulator        |
+| -g         | --gui             | Start in GUI-mode, open *.wdo if available |
+|            | --std [87|93|02|08]  | Select a VHDL standard      |
+
+##### Example:
+
+    cd <PoCRoot>\tb
+    .\testbench.ps1 --vsim PoC.arith.prng -g
+
+### GHDL + GTKwave
+
+| **Short**  | **Long**          | **Description**                |
+|------------|-------------------|--------------------------------|
+|            | --ghdl <module>   | Use GHDL Simulator             |
+| -g         | --gui             | Start GTKwave if installed; Open *.gtkw if available  |
+|            | --std [87|93|02|08]  | Select a VHDL standard      |
+
+##### Example:
+
+    cd <PoCRoot>\tb
+    .\testbench.ps1 --ghdl PoC.arith.prng -g
+
+## Debugging
 
 
 ## See also
 
- - [Requirements](Requirements)
  - [Integration](Integration)
- - [Change Log](Changes)
+ - [Configuration](Configuration)
