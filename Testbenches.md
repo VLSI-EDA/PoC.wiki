@@ -55,7 +55,7 @@ executable is launched in CLI mode and it's outputs are displayed in console:
 
 ##### Example 2:
 
-Passing a second option `-g` to the testbench tool, opens the testbench in GUI-mode. If a waveform configuration file is present (e.g. *.wcfg files for iSim), then it is preloaded into the simulator's GUI.
+Passing a second option `-g` to the testbench tool, opens the testbench in GUI-mode. If a waveform configuration file is present (e.g. \*.wcfg files for iSim), then it is preloaded into the simulator's GUI.
 
     cd <PoCRoot>\tb
     .\testbench.ps1 --isim PoC.arith.prng -g

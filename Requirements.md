@@ -67,4 +67,5 @@
 
  - [Download](Download)
  - [Integration](Integration)
+ - [Configuration](Configuration)
  - [Change Log](Changes)

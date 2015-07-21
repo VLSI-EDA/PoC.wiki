@@ -21,3 +21,5 @@ A complete list of changes can be seen in GitHub's [network view](https://github
  - [Download](Download)
  - [Requirements](Requirements)
  - [Integration](Integration)
+ - [Configuration](Configuration)
+

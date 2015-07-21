@@ -81,4 +81,5 @@ The following command line instructions will create a library folder `lib\` and 
 
  - [Requirements](Requirements)
  - [Integration](Integration)
+ - [Configuration](Configuration)
  - [Change Log](Changes)

@@ -4,6 +4,7 @@
  - [Requirements](Requirements)
  - [Download](Download)
  - [Integration](Integration)
+ - [Configuration](Configuration)
  - [Change Log](Changes)
  - [License (Apache 2.0)](License)
 
