@@ -4,7 +4,7 @@
  - [Xilinx ISE Simulator](#xilinx-ise-simulator)
  - [Xilinx Vivado Simulator](#xilinx-vivado-simulator)
  - [Mentor Graphics QuestaSim](#mentor-graphics-questasim)
- - [GHDL + GTKwave](#ghdl-gtkwave)
+ - [GHDL + GTKwave](#ghdl--gtkwave)
  - [Debugging](#debugging)
 
 ------

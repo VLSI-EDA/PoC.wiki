@@ -1,7 +1,7 @@
 ## Table of Content:
- 1. [Adding the library as a git submodule](#adding-the-library-as-a-git-submodule)
+ 1. [Adding the library as a git submodule](#1-adding-the-library-as-a-git-submodule)
  2. [Configuring PoC on a Local System](#2-configuring-poc-on-a-local-system)
- 3. [Creating PoC's my_config and my_project Files](#3-creating-pocs-my-config-and-my-project-files)
+ 3. [Creating PoC's my_config and my_project Files](#3-creating-pocs-my_config-and-my_project-files)
  4. [Compiling shipped Xilinx IPCores (*.xco files) to netlists](#)
 
 ------
