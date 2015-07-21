@@ -21,7 +21,7 @@ The PoC-Library supports the following simulator tool chains:
 
 > All Windows command line instructions are intended for **Windows PowerShell**, if not marked otherwise.
 > So executing the following instructions in Windows Command Prompt (`cmd.exe`) won't function or result
-> in errors! PowerShell is shipped with Windows since Vista. See the [requirements](Requirements) wiki
+> in errors! See the [requirements](Requirements) wiki
 > page on where to download or update PowerShell.
 > 
 > **Is PoC already configured on the system?** If not, run the following configuration step, to tell
@@ -30,7 +30,7 @@ The PoC-Library supports the following simulator tool chains:
 >
 >     cd <PoCRoot>
 >     .\poc.ps1 --configure
->      
+
 
 ## Quick Example
 
