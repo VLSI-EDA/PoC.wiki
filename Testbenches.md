@@ -1,4 +1,5 @@
-## Table of Content:
+Table of Content:
+--------------------------------------------------------------------------------
  - [Quick Example](#quick-example)
  - [Running a Testbench](#running-a-testbench)
  - [Xilinx ISE Simulator](#xilinx-ise-simulator)
@@ -7,7 +8,8 @@
  - [GHDL + GTKwave](#ghdl--gtkwave)
  - [Debugging](#debugging)
 
-------
+--------------------------------------------------------------------------------
+
 **The PoC-Library** offers testbenches for mostly every provided module and
 package. These testbenches can be launched from console window by invoking the
 testbench programm through one of the plattform specific wrapper scripts.
@@ -19,14 +21,15 @@ The PoC-Library supports the following simulator tool chains:
  - Mentor Graphics QuestaSim (vSim)
  - GHDL + GTKwave
 
-> All Windows command line instructions are intended for **Windows PowerShell**, if not marked otherwise.
-> So executing the following instructions in Windows Command Prompt (`cmd.exe`) won't function or result
-> in errors! See the [requirements](Requirements) wiki
-> page on where to download or update PowerShell.
+> All Windows command line instructions are intended for **Windows PowerShell**,
+> if not marked otherwise. So executing the following instructions in Windows
+> Command Prompt (`cmd.exe`) won't function or result in errors! See the
+> [Requirements](Requirements) wiki page on where to download or update PowerShell.
 > 
-> **Is PoC already configured on the system?** If not, run the following configuration step, to tell
-> PoC which tool chains are installed and where. Follow the instructions on the screen. See the
-> [Configuration](Configuration) wiki page for more details.
+> **Is PoC already configured on the system?** If not, run the following
+> configuration step, to tell PoC which tool chains are installed and where.
+> Follow the instructions on the screen. See the [Configuration](Configuration)
+> wiki page for more details.
 >
 >     cd <PoCRoot>
 >     .\poc.ps1 --configure
@@ -163,9 +166,3 @@ One of the following supported simulators can be choosen, if installed and confi
     .\testbench.ps1 -g --ghdl PoC.arith.prng
 
 ## Debugging
-
-
-## See also
-
- - [Integration](Integration)
- - [Configuration](Configuration)

@@ -1,4 +1,5 @@
-## Table of Content:
+Table of Content:
+--------------------------------------------------------------------------------
  - [Common Requirements](#common-requirements)
 	1. [Additional Requirements on Linux](#additional-requirements-on-linux)
 	2. [Additional Requirements on Windows](#additional-requirements-on-windows)
@@ -6,28 +7,36 @@
 	4. [For Linux](#for-linux)
 	5. [For Windows](#for-windows)
 
-------
+--------------------------------------------------------------------------------
 
-### Common Requirements:
+The PoC-Library comes with some scripts to ease most of the common tasks, like
+running testbenches or generating IP cores. We choose to use Python as a platform
+independent scripting environment. All Python scripts are wrapped in PowerShell
+or Bash scripts, to hide some platform specifics of Windows or Linux.
 
- - Synthesis tool chains:
-     - Xilinx ISE 14.7 or
-     - Xilinx Vivado 2014.x or
- - Simulation tool chains:
-     - Xilinx ISE Simulator 14.7 or
-     - Xilinx Vivado Simulator 2014.x or
+## Common Requirements:
+
  - Programming languages and runtimes:
 	- [Python 3][python] (&ge; 3.4):
 	     - [colorama][colorama]
- - Assembler tool chains:
-	 - KCPSM6.exe
-	 - [Open PicoBlaze Assembler][opbasm] (opbasm)
+ - Synthesis tool chains:
+     - Xilinx ISE 14.7 or
+     - Xilinx Vivado 2014.x or
+     - Altera Quartus II 13.x
+ - Simulation tool chains:
+     - Xilinx ISE Simulator 14.7 or
+     - Xilinx Vivado Simulator 2014.x or
+     - Mentor Graphics ModelSim Altera Edition or
+     - Mentor Graphics QuestaSim or
+     - [GHDL][ghdl] and [GTKWave][gtkwave]
 
- [python]:   https://www.python.org/downloads/
- [colorama]: https://pypi.python.org/pypi/colorama
+ [python]:		https://www.python.org/downloads/
+ [colorama]:	https://pypi.python.org/pypi/colorama
+ [ghdl]:		https://sourceforge.net/projects/ghdl-updates/
+ [gtkwave]:		http://gtkwave.sourceforge.net/
 
 ##### Additional Requirements on Linux:
- - m4 macro pre-processor
+
  - Debian specific:
 	- bash is configured as `/bin/sh` ([read more](https://wiki.debian.org/DashAsBinSh))  
       `dpkg-reconfigure dash`
@@ -39,16 +48,16 @@
     - Allow local script execution ([read more][execpol])  
       `PS> Set-ExecutionPolicy RemoteSigned`
     - PowerShell Community Extensions 3.2 ([pscx.codeplex.com][pscx])
- - m4 macro pre-processor
 
  [wmf40]:   http://www.microsoft.com/en-US/download/details.aspx?id=40855
  [execpol]: https://technet.microsoft.com/en-us/library/hh849812.aspx
  [pscx]:    http://pscx.codeplex.com/
 
-### Optional Tools:
+## Optional Tools:
 
 
 ##### For Linux:
+
  - [Generic Colouriser][grc] (grc) &ge;1.9
 	 - Git repository on GitHub -> [https://github.com/garabik/grc](https://github.com/garabik/grc)
 	 - *.deb package for Debian -> [http://kassiopeia.juls.savba.sk/~garabik/software/grc/](http://kassiopeia.juls.savba.sk/~garabik/software/grc/)
@@ -62,10 +71,3 @@
  
  [posh_git]: https://github.com/dahlbyk/posh-git
  
-
-## See also
-
- - [Download](Download)
- - [Integration](Integration)
- - [Configuration](Configuration)
- - [Change Log](Changes)

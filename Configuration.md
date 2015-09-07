@@ -1,21 +1,23 @@
-## Table of Content:
+Table of Content:
+--------------------------------------------------------------------------------
  1. [Configuring PoC on a Local System](#1-configuring-poc-on-a-local-system)  
- 	1.1 Xilinx ISE  
- 	1.2 Xilinx LabTools  
- 	1.3 Xilinx Vivado  
- 	1.4 Xilinx Hardware Server  
- 	1.5 Mentor Graphics QuestaSim  
- 	1.6 GHDL  
- 	1.7 GTKwave 
+ 	[1.1 Xilinx ISE](#11-xilinx-ise)  
+ 	[1.2 Xilinx LabTools](#12-xilinx-labtools)  
+ 	[1.3 Xilinx Vivado](#13-xilinx-vivado)  
+ 	[1.4 Xilinx Hardware Server](#14-xilinx-hardware-server)  
+ 	[1.5 Mentor Graphics QuestaSim](#15-mentor-graphics-questasim)  
+ 	[1.6 GHDL](#16-ghdl)  
+ 	[1.7 GTKwave](#17-gtkwave)  
  2. [Creating PoC's my_config and my_project Files](#2-creating-pocs-my-config-and-my-project-files)
 
-------
+--------------------------------------------------------------------------------
 
 > All Windows command line instructions are intended for **Windows PowerShell**, if not marked otherwise. So executing the following instructions in Windows Command Prompt (`cmd.exe`) won't function or result in errors! See the [requirements](Requirements) wiki page on where to download or update PowerShell.
 
 ## 1. Configuring PoC on a Local System
 
-To explore PoC's full potential, it's required to configure some paths and synthesis or simulation tool chains.
+To explore PoC's full potential, it's required to configure some paths
+and synthesis or simulation tool chains.
 
     cd <ProjectRoot>
     cd lib\PoC\
@@ -23,19 +25,59 @@ To explore PoC's full potential, it's required to configure some paths and synth
 
 Follow the instructions on the screen.
 
+#### Introduction screen:
+
+    ================================================================================
+                       The PoC Library - Repository Service Tool
+    ================================================================================
+    
+    Explanation of abbreviations:
+      y - yes
+      n - no
+      p - pass (jump to next question)
+    Upper case means default value
+
 #### 1.1 Xilinx ISE
+
+If an Xilinx ISE environment is available and shall be configured in PoC, then answer the
+following questions:
+
+    Is Xilinx ISE installed on your system? [Y/n/p]: y
+    Xilinx Installation Directory [C:\Xilinx]: C:\Xilinx
+    Xilinx ISE Version Number [14.7]: 14.7
 
 #### 1.2 Xilinx LabTools
 
+    Is Xilinx LabTools installed on your system? [Y/n/p]: n
+
 #### 1.3 Xilinx Vivado
+
+    Is Xilinx Vivado installed on your system? [Y/n/p]: y
+    Xilinx Installation Directory [C:\Xilinx]: C:\Xilinx
+    Xilinx Vivado Version Number [2014.4]: 2015.2
 
 #### 1.4 Xilinx Hardware Server
 
+    Is Xilinx HardwareServer installed on your system? [Y/n/p]: n
+
 #### 1.5 Mentor Graphics QuestaSim
+
+    Is Questa-SIM installed on your system? [Y/n/p]: y
+    Questa-SIM Installation Directory [C:\Mentor\QuestaSim64\10.2c]: C:\Mentor\QuestaSim64\10.3
+    Questa-SIM Version Number [10.2c]: 10.3
 
 #### 1.6 GHDL
 
+    Is GHDL installed on your system? [Y/n/p]: y
+    GHDL Installation Directory [C:\Program Files (x86)\GHDL]: C:\Tools\GHDL\0.33dev
+    GHDL Version Number [0.31]: 0.33
+
 #### 1.7 GTKwave
+
+    Is GTKWave installed on your system? [Y/n/p]: y
+    GTKWave Installation Directory [C:\Program Files (x86)\GTKWave]: C:\Tools\GTKWave\3.3.66
+    GTKWave Version Number [3.3.61]: 3.3.66
+
 
 ## 2. Creating PoC's my_config and my_project Files
 
@@ -86,12 +128,4 @@ appropiate work arounds.
 
         constant MY_PROJECT_DIR       : string  := "/home/lehmann/git/GitHub/PoC/";
 	    constant MY_OPERATING_SYSTEM  : string  := "LINUX";
-
-
-## See also
-
- - [Download](Download)
- - [Requirements](Requirements)
- - [Integration](Integration)
- - [Change Log](Changes)
 

@@ -1,8 +1,8 @@
 #### Navigation
 
  - [The PoC-Library](Home)
- - [Requirements](Requirements)
  - [Download](Download)
+ - [Requirements](Requirements)
  - [Integration](Integration)
  - [Configuration](Configuration)
  - [Change Log](Changes)
@@ -15,7 +15,6 @@
 
 #### Common Packages:
 
- - Board
  - Components 
  - Config
  - Debug
@@ -27,6 +26,7 @@
  
 #### Namespaces:
 
+ - alt
  - arith
  - bus
 	- stream
