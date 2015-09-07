@@ -8,6 +8,14 @@
  - [Change Log](Changes)
  - [License (Apache 2.0)](License)
 
+#### Common topics:
+
+ - [Module Names](ModuleNames)
+ - Clock-Domain-Crossing (CDC)
+ - Protocols
+    - Command-Status-Error (CSE)
+    - Stream
+
 #### Tasks:
 
  - [Running testbenches](Testbenches)
