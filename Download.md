@@ -32,13 +32,12 @@ repository's [main page][poc_lib].
  [poc_lib]:  https://github.com/VLSI-EDA/PoC
 
 
-## Downloading the library with `git clone`
+## Downloading the Library with `git clone`
 
 The following commands create a `PoC\` folder and clone the repository onto a
 local computer's drive. See the [Cloning a Repository](https://help.github.com/articles/cloning-a-repository/)
 article on GitHub for more details. The GitHub documentation will use the remote
-name `github` instead of git's default name `origin` in all references. See
-section [Renaming remotes](#renaming-remotes) for details.
+name `github` instead of git's default name `origin` in all references.
 
 ##### Linux:
 
