@@ -1,9 +1,9 @@
 Table of Content:
 --------------------------------------------------------------------------------
- 1. [Adding the library as a git submodule](#1-adding-the-library-as-a-git-submodule)
+ 1. [Adding the Library as a git submodule](#1-adding-the-library-as-a-git-submodule)
  2. [Configuring PoC on a Local System](#2-configuring-poc-on-a-local-system)
  3. [Creating PoC's my_config and my_project Files](#3-creating-pocs-my_config-and-my_project-files)
- 4. [Compiling shipped Xilinx IPCores (*.xco files) to Netlists](#4-compiling-shipped-xilinx-ip-cores-xco-files-to-netlists)
+ 4. [Compiling shipped Xilinx IPCores to Netlists](#4-compiling-shipped-xilinx-ip-cores-to-netlists)
 
 --------------------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ to setup paths and tool chains.
  - Step 4: Run netlist generation for pre-configured IP cores (optional).
 
 
-### 1. Adding the Library as a git submodule
+## 1. Adding the Library as a git submodule
 
 The following command line instructions will create a library folder `lib\` and
 clone PoC as a git [submodule][git_submod] into the subfolder `lib\PoC\`.
@@ -58,7 +58,7 @@ git commit -m "Added new git submodule PoC in 'lib\PoC' (PoC-Library)."
  [git_submod]: http://git-scm.com/book/en/v2/Git-Tools-Submodules
 
 
-### 2. Configuring PoC on a Local System
+## 2. Configuring PoC on a Local System
 
 To explore PoC's full potential, it's required to configure some paths and synthesis
 or simulation tool chains. See [Configuration](Configuration) for more details.
@@ -70,7 +70,7 @@ cd lib\PoC\
 ```
 
 
-### 3. Creating PoC's my_config and my_project Files
+## 3. Creating PoC's my_config and my_project Files
 
 The PoC-Library needs two VHDL files for it's configuration. These files are used
 to determine the most suitable implementation depending on the provided platform
@@ -135,7 +135,7 @@ information.
 	constant MY_OPERATING_SYSTEM  : string  := "LINUX";
     ```
 
-### 4. Compiling shipped Xilinx IP cores (*.xco files) to Netlists
+## 4. Compiling shipped Xilinx IP cores to Netlists
 
 The PoC-Library are shipped with some pre-configured IP cores from Xilinx. These
 IP cores are shipped as \*.xco files and need to be compiled to netlists (\*.ngc
