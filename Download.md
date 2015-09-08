@@ -42,17 +42,21 @@ section [Renaming remotes](#renaming-remotes) for details.
 
 ##### Linux:
 
-    cd <GitRoot>
-    git clone --recursive git@github.com:VLSI-EDA/PoC.git PoC
-    cd PoC
-    git remote rename origin github
+```Bash
+cd <GitRoot>
+git clone --recursive git@github.com:VLSI-EDA/PoC.git PoC
+cd PoC
+git remote rename origin github
+```
 
 ##### Windows (PowerShell):
 
-    cd <GitRoot>
-    git clone --recursive git@github.com:VLSI-EDA/PoC.git PoC
-    cd PoC
-    git remote rename origin github
+```PowerShell
+cd <GitRoot>
+git clone --recursive git@github.com:VLSI-EDA/PoC.git PoC
+cd PoC
+git remote rename origin github
+```
 
 **Note:** The option `--recursive` performs a recursive clone operation for all
 linked [git submodules][git_submod]. An additional `git submodule init` and
@@ -69,24 +73,28 @@ clone PoC as a git [submodule][git_submod] into the subfolder `lib\PoC\`.
 
 ##### Linux:
 
-    cd <ProjectRoot>
-    mkdir lib
-    git submodule add git@github.com:VLSI-EDA/PoC.git lib/PoC
-    cd lib/PoC
-    git remote rename origin github
-    cd ../..
-    git add .gitmodules lib/PoC
-    git commit -m "Added new git submodule PoC in 'lib/PoC' (PoC-Library)."
+```Bash
+cd <ProjectRoot>
+mkdir lib
+git submodule add git@github.com:VLSI-EDA/PoC.git lib/PoC
+cd lib/PoC
+git remote rename origin github
+cd ../..
+git add .gitmodules lib/PoC
+git commit -m "Added new git submodule PoC in 'lib/PoC' (PoC-Library)."
+```
     
 ##### Windows (PowerShell):
 
-    cd <ProjectRoot>
-    mkdir lib | cd
-    git submodule add git@github.com:VLSI-EDA/PoC.git PoC
-    cd PoC
-    git remote rename origin github
-    cd ..\..
-    git add .gitmodules lib\PoC
-    git commit -m "Added new git submodule PoC in 'lib\PoC' (PoC-Library)."
+```PowerShell
+cd <ProjectRoot>
+mkdir lib | cd
+git submodule add git@github.com:VLSI-EDA/PoC.git PoC
+cd PoC
+git remote rename origin github
+cd ..\..
+git add .gitmodules lib\PoC
+git commit -m "Added new git submodule PoC in 'lib\PoC' (PoC-Library)."
+```
 
 [git_submod]: http://git-scm.com/book/en/v2/Git-Tools-Submodules

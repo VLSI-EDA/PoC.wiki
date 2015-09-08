@@ -67,7 +67,8 @@ or Bash scripts, to hide some platform specifics of Windows or Linux.
 
 ##### For Windows:
  - [posh-git][posh_git] - PowerShell integration for Git  
-   Installing posh-git with PsGet package manager: `Install-Module posh-git`
+   Installing posh-git with [PsGet][psget] package manager: `Install-Module posh-git`
  
- [posh_git]: https://github.com/dahlbyk/posh-git
+ [psget]:		http://psget.net/
+ [posh_git]:	https://github.com/dahlbyk/posh-git
  

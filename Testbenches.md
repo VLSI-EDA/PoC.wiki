@@ -30,9 +30,10 @@ The PoC-Library supports the following simulator tool chains:
 > configuration step, to tell PoC which tool chains are installed and where.
 > Follow the instructions on the screen. See the [Configuration](Configuration)
 > wiki page for more details.
->
->     cd <PoCRoot>
->     .\poc.ps1 --configure
+> ```PowerShell
+> cd <PoCRoot>
+> .\poc.ps1 --configure
+> ```
 
 
 ## Quick Example
@@ -44,14 +45,16 @@ identified by an unique name: `PoC.arith.prng`, which is passed to the testbench
 
 ##### Example 1:
 
-    cd <PoCRoot>\tb
-    .\testbench.ps1 --isim PoC.arith.prng
+```Bash
+cd <PoCRoot>\tb
+.\testbench.ps1 --isim PoC.arith.prng
+```
 
 The CLI option switch `--isim` chooses iSim as the simulator and passes the module name as parameter
 to the testbench tool. All required source file are gathered and fused to an executable. Afterwards this
 executable is launched in CLI mode and it's outputs are displayed in console:
 
-[![PowerShell console output for PoC.arith.prng][arith_prng_tb]][arith_prng_tb]  
+[![PowerShell console output for PoC.arith.prng][arith_prng_tb]][arith_prng_tb]
 (click to enlarge)
 
  [arith_prng_tb]: images/arith_prng_tb.png
@@ -60,13 +63,15 @@ executable is launched in CLI mode and it's outputs are displayed in console:
 
 Passing a second option `-g` to the testbench tool, opens the testbench in GUI-mode. If a waveform configuration file is present (e.g. \*.wcfg files for iSim), then it is preloaded into the simulator's GUI.
 
-    cd <PoCRoot>\tb
-    .\testbench.ps1 --isim PoC.arith.prng -g
+```PowerShell
+cd <PoCRoot>\tb
+.\testbench.ps1 --isim PoC.arith.prng -g
+```
 
 See the red frame in the lower left corner: If everything was ok: `SIMULATION RESULT = PASSED` is
 printed onto the simulator console.
 
-[![iSim GUI for PoC.arith.prng][arith_prng_tb_isim]][arith_prng_tb_isim]  
+[![iSim GUI for PoC.arith.prng][arith_prng_tb_isim]][arith_prng_tb_isim]
 (click to enlarge)
 
  [arith_prng_tb_isim]: images/arith_prng_tb_isim.png
@@ -79,13 +84,17 @@ from the host's system. On Windows it's `<PoCRoot>\tb\testbench.ps1`, on Linux `
 
 ##### Linux:
 
-    cd <PoCRoot>/tb
-    ./testbench.sh <options> <simulator> <module>
+```Bash
+cd <PoCRoot>/tb
+./testbench.sh <options> <simulator> <module>
+```
 
 ##### Windows (PowerShell):
 
-    cd <PoCRoot>\tb
-    .\testbench.ps1 <options> <simulator> <module>
+```PowerShell
+cd <PoCRoot>\tb
+.\testbench.ps1 <options> <simulator> <module>
+```
 
 The testbench supervisor offers several common options, which are listed below:
 
@@ -119,8 +128,10 @@ One of the following supported simulators can be choosen, if installed and confi
 
 ##### Example:
 
-    cd <PoCRoot>\tb
-    .\testbench.ps1 -g --isim PoC.arith.prng
+```PowerShell
+cd <PoCRoot>\tb
+.\testbench.ps1 -g --isim PoC.arith.prng
+```
 
 ## Xilinx Vivado Simulator
 
@@ -133,8 +144,10 @@ One of the following supported simulators can be choosen, if installed and confi
 
 ##### Example:
 
-    cd <PoCRoot>\tb
-    .\testbench.ps1 -g --xsim PoC.arith.prng
+```PowerShell
+cd <PoCRoot>\tb
+.\testbench.ps1 -g --xsim PoC.arith.prng
+```
 
 ## Mentor Graphics QuestaSim
 
@@ -148,8 +161,10 @@ One of the following supported simulators can be choosen, if installed and confi
 
 ##### Example:
 
-    cd <PoCRoot>\tb
-    .\testbench.ps1 -g --vsim PoC.arith.prng
+```PowerShell
+cd <PoCRoot>\tb
+.\testbench.ps1 -g --vsim PoC.arith.prng
+```
 
 ## GHDL + GTKwave
 
@@ -162,7 +177,9 @@ One of the following supported simulators can be choosen, if installed and confi
 
 ##### Example:
 
-    cd <PoCRoot>\tb
-    .\testbench.ps1 -g --ghdl PoC.arith.prng
+```PowerShell
+cd <PoCRoot>\tb
+.\testbench.ps1 -g --ghdl PoC.arith.prng
+```
 
 ## Debugging

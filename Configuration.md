@@ -12,16 +12,18 @@ Table of Content:
 
 --------------------------------------------------------------------------------
 
-> All Windows command line instructions are intended for **Windows PowerShell**, if not marked otherwise. So executing the following instructions in Windows Command Prompt (`cmd.exe`) won't function or result in errors! See the [requirements](Requirements) wiki page on where to download or update PowerShell.
+> All Windows command line instructions are intended for **Windows PowerShell**, if not marked otherwise. So executing the following instructions in Windows Command Prompt (`cmd.exe`) won't function or result in errors! See the [Requirements](Requirements) wiki page on where to download or update PowerShell.
 
 ## 1. Configuring PoC on a Local System
 
 To explore PoC's full potential, it's required to configure some paths
 and synthesis or simulation tool chains.
 
-    cd <ProjectRoot>
-    cd lib\PoC\
-    .\poc.ps1 --configure
+```PowerShell
+cd <ProjectRoot>
+cd lib\PoC\
+.\poc.ps1 --configure
+```
 
 Follow the instructions on the screen.
 
@@ -91,9 +93,11 @@ appropiate work arounds.
     The file should to be copyed into a projects source directory and rename into `my_config.vhdl`. This file
     should be included into version control systems and shared with other systems. my_config.vhdl defines three global constants, which need to be adjusted:
 
-        constant MY_BOARD   : string   := "CHANGE THIS"; -- e.g. Custom, ML505, KC705, Atlys
-        constant MY_DEVICE  : string   := "CHANGE THIS"; -- e.g. None, XC5VLX50T-1FF1136, EP2SGX90FF1508C3
-        constant MY_VERBOSE : boolean  := FALSE;         -- activate detailed report statements in functions and procedures
+    ```VHDL
+    constant MY_BOARD   : string   := "CHANGE THIS"; -- e.g. Custom, ML505, KC705, Atlys
+    constant MY_DEVICE  : string   := "CHANGE THIS"; -- e.g. None, XC5VLX50T-1FF1136, EP2SGX90FF1508C3
+    constant MY_VERBOSE : boolean  := FALSE;         -- activate detailed report statements in functions and procedures
+    ```
 
     The easiest way is to define a board name and set `MY_DEVICE` to `None`. So the device name is infered
     from the board information stored in `<PoCRoot>\src\common\board.vhdl`. If the requested board is not known
@@ -101,13 +105,17 @@ appropiate work arounds.
 
     ##### Example 1: A "Stratix II GX Audio Video Development Kit" board:
 
-        constant MY_BOARD  : string	:= "S2GXAV";  -- Stratix II GX Audio Video Development Kit
-        constant MY_DEVICE : string	:= "None";    -- infer from MY_BOARD
+    ```VHDL
+    constant MY_BOARD  : string	:= "S2GXAV";  -- Stratix II GX Audio Video Development Kit
+    constant MY_DEVICE : string	:= "None";    -- infer from MY_BOARD
+    ```
 
     ##### Example 2: A custom made Spartan-6 LX45 board:
 
-        constant MY_BOARD  : string	:= "Custom";
-        constant MY_DEVICE : string	:= "XC6SLX45-3CSG324";
+    ```VHDL
+    constant MY_BOARD  : string	:= "Custom";
+    constant MY_DEVICE : string	:= "XC6SLX45-3CSG324";
+    ```
 
  2. The **my_project** file can also be created from a template provided by PoC in
     `<PoCRoot>\src\common\my_project.vhdl.template`.
@@ -116,16 +124,21 @@ appropiate work arounds.
     file **must not** be included into version control systems - it's private to a host computer.
     my_project.vhdl defines two global constants, which need to be adjusted:
 
-        constant MY_PROJECT_DIR       : string  := "CHANGE THIS";   -- e.g. "d:/vhdl/myproject/", "/home/me/projects/myproject/"
-	    constant MY_OPERATING_SYSTEM  : string  := "CHANGE THIS";   -- e.g. "WINDOWS", "LINUX"
+    ```VHDL
+    constant MY_PROJECT_DIR       : string  := "CHANGE THIS";   -- e.g. "d:/vhdl/myproject/", "/home/me/projects/myproject/"
+	constant MY_OPERATING_SYSTEM  : string  := "CHANGE THIS";   -- e.g. "WINDOWS", "LINUX"
+    ```
 
     ##### Example 1: A Windows System:
-
-        constant MY_PROJECT_DIR       : string  := "D:/git/GitHub/PoC/";
-	    constant MY_OPERATING_SYSTEM  : string  := "WINDOWS";
+    
+    ```VHDL
+    constant MY_PROJECT_DIR       : string  := "D:/git/GitHub/PoC/";
+	constant MY_OPERATING_SYSTEM  : string  := "WINDOWS";
+    ```
 
     ##### Example 2: A Debian System:
 
-        constant MY_PROJECT_DIR       : string  := "/home/lehmann/git/GitHub/PoC/";
-	    constant MY_OPERATING_SYSTEM  : string  := "LINUX";
-
+    ```VHDL
+    constant MY_PROJECT_DIR       : string  := "/home/lehmann/git/GitHub/PoC/";
+    constant MY_OPERATING_SYSTEM  : string  := "LINUX";
+    ```

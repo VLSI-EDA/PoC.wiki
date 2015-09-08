@@ -30,26 +30,30 @@ clone PoC as a git [submodule][git_submod] into the subfolder `lib\PoC\`.
 
 ##### Linux:
 
-    cd <ProjectRoot>
-    mkdir lib
-    cd lib
-    git submodule add git@github.com:VLSI-EDA/PoC.git PoC
-    cd PoC
-    git remote rename origin github
-    cd ../..
-    git add .gitmodules lib/PoC
-    git commit -m "Added new git submodule PoC in 'lib/PoC' (PoC-Library)."
+```Bash
+cd <ProjectRoot>
+mkdir lib
+cd lib
+git submodule add git@github.com:VLSI-EDA/PoC.git PoC
+cd PoC
+git remote rename origin github
+cd ../..
+git add .gitmodules lib/PoC
+git commit -m "Added new git submodule PoC in 'lib/PoC' (PoC-Library)."
+```
 
 ##### Windows (PowerShell):
 
-    cd <ProjectRoot>
-    mkdir lib | cd
-    git submodule add git@github.com:VLSI-EDA/PoC.git PoC
-    cd PoC
-    git remote rename origin github
-    cd ..\..
-    git add .gitmodules lib\PoC
-    git commit -m "Added new git submodule PoC in 'lib\PoC' (PoC-Library)."
+```PowerShell
+cd <ProjectRoot>
+mkdir lib | cd
+git submodule add git@github.com:VLSI-EDA/PoC.git PoC
+cd PoC
+git remote rename origin github
+cd ..\..
+git add .gitmodules lib\PoC
+git commit -m "Added new git submodule PoC in 'lib\PoC' (PoC-Library)."
+```
 
  [git_submod]: http://git-scm.com/book/en/v2/Git-Tools-Submodules
 
@@ -61,15 +65,19 @@ or simulation tool chains. See [Configuration](Configuration) for more details.
 
 ##### Linux:
 
-    cd <ProjectRoot>
-    cd lib/PoC/
-    ./poc.ps1 --configure
+```Bash
+cd <ProjectRoot>
+cd lib/PoC/
+./poc.ps1 --configure
+```
 
 ##### Windows (PowerShell):
 
-    cd <ProjectRoot>
-    cd lib\PoC\
-    .\poc.ps1 --configure
+```PowerShell
+cd <ProjectRoot>
+cd lib\PoC\
+.\poc.ps1 --configure
+```
 
 
 ### 3. Creating PoC's my_config and my_project Files
@@ -86,8 +94,10 @@ information.
     and shared with other systems. my_config.vhdl defines two global constants,
     which need to be adjusted:
 
-        constant MY_BOARD   : string   := "CHANGE THIS"; -- e.g. Custom, ML505, KC705, Atlys
-        constant MY_DEVICE  : string   := "CHANGE THIS"; -- e.g. None, XC5VLX50T-1FF1136, EP2SGX90FF1508C3
+    ```VHDL
+    constant MY_BOARD   : string   := "CHANGE THIS"; -- e.g. Custom, ML505, KC705, Atlys
+    constant MY_DEVICE  : string   := "CHANGE THIS"; -- e.g. None, XC5VLX50T-1FF1136, EP2SGX90FF1508C3
+    ```
 
     The easiest way is to define a board name and set `MY_DEVICE` to `None`. So
     the device name is infered from the board information stored in `<PoCRoot>\src\common\board.vhdl`.
@@ -96,13 +106,17 @@ information.
 
     ##### Example 1: A "Stratix II GX Audio Video Development Kit" board:
 
-        constant MY_BOARD  : string	:= "S2GXAV";  -- Stratix II GX Audio Video Development Kit
-        constant MY_DEVICE : string	:= "None";    -- infer from MY_BOARD
+    ```VHDL
+    constant MY_BOARD  : string	:= "S2GXAV";  -- Stratix II GX Audio Video Development Kit
+    constant MY_DEVICE : string	:= "None";    -- infer from MY_BOARD
+    ```
 
     ##### Example 2: A custom made Spartan-6 LX45 board:
 
-        constant MY_BOARD  : string	:= "Custom";
-        constant MY_DEVICE : string	:= "XC6SLX45-3CSG324";
+    ```VHDL
+    constant MY_BOARD  : string	:= "Custom";
+    constant MY_DEVICE : string	:= "XC6SLX45-3CSG324";
+    ```
 
  2. The **my_project** file can also be created from a template provided by PoC
     in `<PoCRoot>\src\common\my_project.vhdl.template`.
@@ -112,19 +126,24 @@ information.
     systems - it's private to a host computer. my_project.vhdl defines two global
     constants, which need to be adjusted:
 
-        constant MY_PROJECT_DIR       : string  := "CHANGE THIS";   -- e.g. "d:/vhdl/myproject/", "/home/me/projects/myproject/"
-	    constant MY_OPERATING_SYSTEM  : string  := "CHANGE THIS";   -- e.g. "WINDOWS", "LINUX"
+    ```VHDL
+    constant MY_PROJECT_DIR       : string  := "CHANGE THIS";   -- e.g. "d:/vhdl/myproject/", "/home/me/projects/myproject/"
+	constant MY_OPERATING_SYSTEM  : string  := "CHANGE THIS";   -- e.g. "WINDOWS", "LINUX"
+    ```
 
     ##### Example 1: A Windows System:
 
-        constant MY_PROJECT_DIR       : string  := "D:/git/GitHub/PoC/";
-	    constant MY_OPERATING_SYSTEM  : string  := "WINDOWS";
+    ```VHDL
+    constant MY_PROJECT_DIR       : string  := "D:/git/GitHub/PoC/";
+	constant MY_OPERATING_SYSTEM  : string  := "WINDOWS";
+    ```
 
     ##### Example 2: A Debian System:
 
-        constant MY_PROJECT_DIR       : string  := "/home/lehmann/git/GitHub/PoC/";
-	    constant MY_OPERATING_SYSTEM  : string  := "LINUX";
-
+    ```VHDL
+    constant MY_PROJECT_DIR       : string  := "/home/lehmann/git/GitHub/PoC/";
+	constant MY_OPERATING_SYSTEM  : string  := "LINUX";
+    ```
 
 ### 4. Compiling shipped Xilinx IP cores (*.xco files) to Netlists
 
@@ -139,23 +158,29 @@ netlist.[sh|ps1].
 > Follow the instructions on the screen. See the [Configuration](Configuration)
 > wiki page for more details.
 >
->     cd <PoCRoot>
->     .\poc.ps1 --configure
+> ```powershell
+> cd <PoCRoot>
+> .\poc.ps1 --configure
+> ```
 
 Compiling needed IP cores from PoC for a KC705 board:
 
 ##### Linux:
 
-    cd <ProjectRoot>
-    cd lib/PoC/netlist
-    for i in `seq 1 15`; do
-      ./netlist.ps1 --coregen PoC.xil.ChipScopeICON_$i --board KC705
-    done
+```Bash
+cd <ProjectRoot>
+cd lib/PoC/netlist
+for i in `seq 1 15`; do
+  ./netlist.ps1 --coregen PoC.xil.ChipScopeICON_$i --board KC705
+done
+```
 
 ##### Windows (PowerShell):
 
-    cd <ProjectRoot>
-    cd lib\PoC\netlist
-    foreach ($i in 1..15) {
-      .\netlist.ps1 --coregen PoC.xil.ChipScopeICON_$i --board KC705
-    }
+```PowerShell
+cd <ProjectRoot>
+cd lib\PoC\netlist
+foreach ($i in 1..15) {
+  .\netlist.ps1 --coregen PoC.xil.ChipScopeICON_$i --board KC705
+}
+```
