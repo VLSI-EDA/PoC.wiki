@@ -13,7 +13,7 @@
  - [Module Names](ModuleNames)
  - Clock-Domain-Crossing (CDC)
  - Protocols
-    - Command-Status-Error (CSE)
+    - Command-Status-Error
     - Stream
 
 #### Tasks:

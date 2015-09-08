@@ -14,6 +14,6 @@ in a variety of hardware designs.
 
 
 
-Other repositories: [PoC-Examples][poc_ex]
+Related repositories: [PoC-Examples][poc_ex]
 
  [poc_ex]:  https://github.com/VLSI-EDA/PoC-Examples

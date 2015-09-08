@@ -63,16 +63,6 @@ git commit -m "Added new git submodule PoC in 'lib\PoC' (PoC-Library)."
 To explore PoC's full potential, it's required to configure some paths and synthesis
 or simulation tool chains. See [Configuration](Configuration) for more details.
 
-##### Linux:
-
-```Bash
-cd <ProjectRoot>
-cd lib/PoC/
-./poc.ps1 --configure
-```
-
-##### Windows (PowerShell):
-
 ```PowerShell
 cd <ProjectRoot>
 cd lib\PoC\

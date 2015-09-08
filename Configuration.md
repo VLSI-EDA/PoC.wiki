@@ -19,6 +19,16 @@ Table of Content:
 To explore PoC's full potential, it's required to configure some paths
 and synthesis or simulation tool chains.
 
+##### Linux:
+
+```Bash
+cd <ProjectRoot>
+cd lib/PoC/
+./poc.ps1 --configure
+```
+
+##### Windows (PowerShell):
+
 ```PowerShell
 cd <ProjectRoot>
 cd lib\PoC\
@@ -30,7 +40,7 @@ Follow the instructions on the screen.
 #### Introduction screen:
 
     ================================================================================
-                       The PoC Library - Repository Service Tool
+                       The PoC-Library - Repository Service Tool
     ================================================================================
     
     Explanation of abbreviations:
