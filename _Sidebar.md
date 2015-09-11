@@ -42,29 +42,29 @@
  - cache
  - comm
  - common
- - fifo
- - io
+ - [fifo](src_fifo)
+ - [io](src_io)
 	- ddrio
-	- fifo
 	- iic
 	- jtag
 	- lcd
 	- mdio
 	- ow
 	- ps2 
-	- uart
+	- [uart](src_io_uart)
 	- vga 
  - list
- - mem
+ - [mem](src_mem)
 	- is61lv
 	- is61nlp
-	- lut
-	- ocram
-	- sdram 
- - misc
-	- filter
-	- stat
-	- sync
+	- [lut](src_mem_lut)
+	- [ocram](src_mem_ocram)
+	- [ocrom](src_mem_ocrom)
+	- sdram
+ - [misc](src_misc)
+	- [filter](src_misc_filter)
+	- [stat](src_misc_stat)
+	- [sync](src_misc_sync)
  - net
 	- arp
 	- eth

@@ -96,4 +96,4 @@ git add .gitmodules lib\PoC
 git commit -m "Added new git submodule PoC in 'lib\PoC' (PoC-Library)."
 ```
 
-[git_submod]: http://git-scm.com/book/en/v2/Git-Tools-Submodules
+ [git_submod]: http://git-scm.com/book/en/v2/Git-Tools-Submodules
