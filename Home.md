@@ -4,7 +4,7 @@ This library is published and maintained by **Chair for VLSI Design, Diagnostics
 Faculty of Computer Science, Technische Universität Dresden, Germany  
 **http://vlsi-eda.inf.tu-dresden.de**
 
-![Logo: Technische Universität Dresden](images/tu_logo.gif)
+![Logo: Technische Universität Dresden](images/logo_tud.gif)
 
 PoC - "Pile of Cores" provides implementations for often required hardware
 functions such as FIFOs, RAM wrapper, and ALUs. The hardware modules are
