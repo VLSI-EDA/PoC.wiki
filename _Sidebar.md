@@ -11,6 +11,7 @@
 #### Common topics:
 
  - [Module Names](ModuleNames)
+ - [Sub-Namespace Tree](SubnamespaceTree)
  - Clock-Domain-Crossing (CDC)
  - Protocols
     - Command-Status-Error
@@ -26,6 +27,7 @@
  - Components 
  - Config
  - Debug
+ - Math
  - Physical
  - Utils
  - Vectors
@@ -53,7 +55,6 @@
 	- ps2 
 	- [uart](src_io_uart)
 	- vga 
- - list
  - [mem](src_mem)
 	- is61lv
 	- is61nlp
@@ -63,6 +64,7 @@
 	- sdram
  - [misc](src_misc)
 	- [filter](src_misc_filter)
+	- [gearbox](src_misc_gearbox)
 	- [stat](src_misc_stat)
 	- [sync](src_misc_sync)
  - net
@@ -76,5 +78,7 @@
 	- ndp
 	- stack
 	- udp
+ -  sort
+     -  sortnet
  - xil
 

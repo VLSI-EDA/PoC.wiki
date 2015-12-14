@@ -48,4 +48,4 @@ This is the full list of all PoC subnamespaces.
 	- **[`sortnet`](src_sort_sortnet)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/sort/sortnet)
  - **[`xil`](src_xil)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/xil)
 
- [CodeIcon]:	img_CodeIcon.png
+ [CodeIcon]:	images/CodeIcon.png
