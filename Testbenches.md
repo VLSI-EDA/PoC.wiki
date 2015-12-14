@@ -24,11 +24,11 @@ The PoC-Library supports the following simulator tool chains:
 > All Windows command line instructions are intended for **Windows PowerShell**,
 > if not marked otherwise. So executing the following instructions in Windows
 > Command Prompt (`cmd.exe`) won't function or result in errors! See the
-> [Requirements](Requirements) wiki page on where to download or update PowerShell.
+> [Requirements][wiki_Requirements] wiki page on where to download or update PowerShell.
 > 
 > **Is PoC already configured on the system?** If not, run the following
 > configuration step, to tell PoC which tool chains are installed and where.
-> Follow the instructions on the screen. See the [Configuration](Configuration)
+> Follow the instructions on the screen. See the [Configuration][wiki_Configuration]
 > wiki page for more details.
 > ```PowerShell
 > cd <PoCRoot>
@@ -183,3 +183,8 @@ cd <PoCRoot>\tb
 ```
 
 ## Debugging
+
+
+
+ [wiki_Requirements]:	Requirements
+ [wiki_Configuration]:	Configuration
