@@ -30,7 +30,7 @@ This is the full list of all PoC subnamespaces.
 	- **[`sdram`](src_mem_sdram)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/mem/sdram)
  - **[`misc`](src_misc)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/misc)
 	- **[`filter`](src_misc_filter)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/misc/filter)
-	- **[`filter`](src_misc_gearbox)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/misc/gearbox)
+	- **[`gearbox`](src_misc_gearbox)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/misc/gearbox)
 	- **[`stat`](src_misc_stat)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/misc/stat)
 	- **[`sync`](src_misc_sync)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/misc/sync)
  - **[`net`](src_net)** - goto [![][CodeIcon]](https://github.com/VLSI-EDA/PoC/tree/master/src/net)
