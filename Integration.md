@@ -66,7 +66,7 @@ or simulation tool chains. See [Configuration](Configuration) for more details.
 ```PowerShell
 cd <ProjectRoot>
 cd lib\PoC\
-.\poc.ps1 --configure
+.\poc.ps1 configure
 ```
 
 
@@ -140,8 +140,8 @@ information.
 The PoC-Library are shipped with some pre-configured IP cores from Xilinx. These
 IP cores are shipped as \*.xco files and need to be compiled to netlists (\*.ngc
 files) and there auxillary files (\*.ncf files; \*.vhdl files; ...). This can be
-done by invoking PoC's `Netlist.py` through one of the provided wrapper scripts:
-netlist.[sh|ps1].
+done by invoking `PoC.py` through one of the provided wrapper scripts:
+poc.[sh|ps1].
 
 > **Is PoC already configured on the system?** If not, run the following
 > configuration step, to tell PoC which tool chains are installed and where.
@@ -150,7 +150,7 @@ netlist.[sh|ps1].
 >
 > ```powershell
 > cd <PoCRoot>
-> .\poc.ps1 --configure
+> .\poc.ps1 configure
 > ```
 
 Compiling needed IP cores from PoC for a KC705 board:
@@ -159,9 +159,9 @@ Compiling needed IP cores from PoC for a KC705 board:
 
 ```Bash
 cd <ProjectRoot>
-cd lib/PoC/netlist
+cd lib/PoC
 for i in `seq 1 15`; do
-  ./netlist.ps1 --coregen PoC.xil.ChipScopeICON_$i --board KC705
+  ./poc.sh coregen PoC.xil.ChipScopeICON_$i --board=KC705
 done
 ```
 
@@ -169,8 +169,8 @@ done
 
 ```PowerShell
 cd <ProjectRoot>
-cd lib\PoC\netlist
+cd lib\PoC
 foreach ($i in 1..15) {
-  .\netlist.ps1 --coregen PoC.xil.ChipScopeICON_$i --board KC705
+  .\poc.ps1 coregen PoC.xil.ChipScopeICON_$i --board=KC705
 }
 ```

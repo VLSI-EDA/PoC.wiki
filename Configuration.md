@@ -24,7 +24,7 @@ and synthesis or simulation tool chains.
 ```Bash
 cd <ProjectRoot>
 cd lib/PoC/
-./poc.ps1 --configure
+./poc.ps1 configure
 ```
 
 ##### Windows (PowerShell):
@@ -32,7 +32,7 @@ cd lib/PoC/
 ```PowerShell
 cd <ProjectRoot>
 cd lib\PoC\
-.\poc.ps1 --configure
+.\poc.ps1 configure
 ```
 
 Follow the instructions on the screen.

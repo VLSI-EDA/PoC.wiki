@@ -17,21 +17,23 @@ or Bash scripts, to hide some platform specifics of Windows or Linux.
 ## Common Requirements:
 
  - Programming languages and runtimes:
-	- [Python 3][python] (&ge; 3.4):
+	- [Python 3][python] (&ge; 3.5):
 	     - [colorama][colorama]
+	     - [py-flags][py-flags]
  - Synthesis tool chains:
      - Xilinx ISE 14.7 or
-     - Xilinx Vivado 2014.x or
+     - Xilinx Vivado 2015.4 or
      - Altera Quartus II 13.x
  - Simulation tool chains:
      - Xilinx ISE Simulator 14.7 or
-     - Xilinx Vivado Simulator 2014.x or
+     - Xilinx Vivado Simulator 2016.1 or
      - Mentor Graphics ModelSim Altera Edition or
      - Mentor Graphics QuestaSim or
      - [GHDL][ghdl] and [GTKWave][gtkwave]
 
  [python]:		https://www.python.org/downloads/
  [colorama]:	https://pypi.python.org/pypi/colorama
+ [py-flags]:	https://pypi.python.org/pypi/py-flags
  [ghdl]:		https://sourceforge.net/projects/ghdl-updates/
  [gtkwave]:		http://gtkwave.sourceforge.net/
 

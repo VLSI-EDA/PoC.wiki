@@ -2,17 +2,7 @@ A complete list of changes can be seen in GitHub's [network view](https://github
 
 ## Major Releases:
 
-##### xx.yy.2015 - Third Release
+##### 2016-05-13 - Version 1.0
 
-##### xx.yy.2015 - Second Release
-
-##### xx.12.2014 - First Release
-
- - TODO
-
-##### xx.yy.2014 - Initial Commit
-
- - TODO
-
-
-
+  - New toolchain for simulation and synthesis of IP cores.
+  - Improved testbenches.
