@@ -32,5 +32,5 @@ shipped with a Python based Infrastruture to offer a command line based frontend
 | stable  | [http://poc-library.readthedocs.io/en/stable/][stable] | [![Documentation Status](https://readthedocs.org/projects/poc-library/badge/?version=stable)][stable] |
 | latest  | [http://poc-library.readthedocs.io/en/latest/][latest] | [![Documentation Status](https://readthedocs.org/projects/poc-library/badge/?version=latest)][latest] |
 
- [stable]: http://poc-library.readthedocs.io/en/sable/?badge=stable
+ [stable]: http://poc-library.readthedocs.io/en/stable/?badge=stable
  [latest]: http://poc-library.readthedocs.io/en/latest/?badge=latest
